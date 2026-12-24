@@ -149,6 +149,7 @@ class BreadcrumbsHelper extends CoreBreadcrumbsHelper
         if (isset($this->crumbs[$key]['url'])) {
             $this->crumbs[$key]['options']['innerAttrs']['aria-current'] = 'page';
         } else {
+            /** @phpstan-ignore assign.propertyType */
             $this->crumbs[$key]['options']['aria-current'] = 'page';
         }
     }
