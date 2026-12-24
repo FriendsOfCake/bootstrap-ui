@@ -92,8 +92,8 @@ trait OptionsAwareTrait
 
         foreach ($classes as $class) {
             if (
-                !in_array($class, $options['class']) &&
-                !in_array($class, $options['skip'])
+                !in_array($class, $options['class'])
+                && !in_array($class, $options['skip'])
             ) {
                 array_push($options['class'], $class);
             }

@@ -73,8 +73,8 @@ trait InputGroupTrait
 
         if ($prepend || $append) {
             if (
-                $errorClass &&
-                $context->hasError($data['fieldName'])
+                $errorClass
+                && $context->hasError($data['fieldName'])
             ) {
                 $attrs['class'] = (array)$attrs['class'];
                 $attrs['class'][] = $errorClass;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace BootstrapUI\View\Helper\Enum;
 
 use Cake\Database\Type\EnumLabelInterface;
+
 use function Cake\I18n\__;
 
 /**

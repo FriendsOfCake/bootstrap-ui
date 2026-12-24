@@ -77,8 +77,8 @@ class FlashHelper extends Helper
 
             $element = $message['element'];
             if (
-                strpos($element, '.') === false &&
-                preg_match('#flash/(default|success|error|info|warning)$#', $element, $matches)
+                strpos($element, '.') === false
+                && preg_match('#flash/(default|success|error|info|warning)$#', $element, $matches)
             ) {
                 $class = $matches[1];
 
@@ -89,8 +89,8 @@ class FlashHelper extends Helper
                     }
 
                     if (
-                        !isset($icon['name']) ||
-                        $icon['name'] === true
+                        !isset($icon['name'])
+                        || $icon['name'] === true
                     ) {
                         $iconMap = $this->getConfig('iconMap');
                         $mappedIcon = $iconMap[$class] ?? false;
@@ -117,8 +117,8 @@ class FlashHelper extends Helper
                 }
 
                 if (
-                    is_string($message['params']['class']) &&
-                    preg_match('#primary|secondary|light|dark#', $message['params']['class'], $matches)
+                    is_string($message['params']['class'])
+                    && preg_match('#primary|secondary|light|dark#', $message['params']['class'], $matches)
                 ) {
                     $message['params']['class'] = $this->config['class'];
                     $message['params']['class'][] = 'alert-' . $matches[0];

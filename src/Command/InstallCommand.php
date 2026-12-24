@@ -101,8 +101,8 @@ class InstallCommand extends Command
         $this->io->info('Removing possibly existing plugin assets...');
         $result = $this->executeCommand(PluginAssetsRemoveCommand::class, ['name' => 'BootstrapUI']);
         if (
-            $result !== static::CODE_SUCCESS &&
-            $result !== null
+            $result !== static::CODE_SUCCESS
+            && $result !== null
         ) {
             $this->io->error('Removing plugin assets failed.');
             $this->abort($result);
@@ -119,8 +119,8 @@ class InstallCommand extends Command
         $this->io->info('Linking plugin assets...');
         $result = $this->executeCommand(PluginAssetsSymlinkCommand::class, ['name' => 'BootstrapUI']);
         if (
-            $result !== static::CODE_SUCCESS &&
-            $result !== null
+            $result !== static::CODE_SUCCESS
+            && $result !== null
         ) {
             $this->io->error('Linking plugin assets failed.');
             $this->abort($result);
@@ -233,8 +233,8 @@ class InstallCommand extends Command
         $result = true;
         foreach ($this->findBufferedPackageAssets() as $file) {
             if (
-                is_file($file->getPathname()) &&
-                unlink($file->getPathname())
+                is_file($file->getPathname())
+                && unlink($file->getPathname())
             ) {
                 $this->io->success("`{$file->getFilename()}` successfully deleted.", 1, ConsoleIoInterface::VERBOSE);
             } else {
@@ -315,8 +315,8 @@ class InstallCommand extends Command
             }
 
             if (
-                isset($matches['subdirs']) &&
-                $matches['subdirs']
+                isset($matches['subdirs'])
+                && $matches['subdirs']
             ) {
                 $assetPath .= $matches['subdirs'];
             }
@@ -324,8 +324,8 @@ class InstallCommand extends Command
             $filesystem->mkdir($assetPath);
 
             if (
-                is_file($file->getPathname()) &&
-                copy($file->getPathname(), $assetPath . $file->getFilename())
+                is_file($file->getPathname())
+                && copy($file->getPathname(), $assetPath . $file->getFilename())
             ) {
                 $this->io->success("`{$file->getFilename()}` successfully copied.", 1, ConsoleIoInterface::VERBOSE);
             } else {

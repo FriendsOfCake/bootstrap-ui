@@ -8,9 +8,10 @@ use Cake\Core\Configure\Engine\PhpConfig;
 use Cake\Utility\Hash;
 use Cake\Utility\Inflector;
 use Cake\View\Helper\FormHelper as CoreFormHelper;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Cake\View\View;
 use InvalidArgumentException;
+
 use function Cake\Core\h;
 use function Cake\I18n\__;
 
@@ -393,8 +394,11 @@ class FormHelper extends CoreFormHelper
     /**
      * @inheritDoc
      */
-    public function label(string $fieldName, HtmlStringable|string|null $text = null, array $options = []): string
-    {
+    public function label(
+        string $fieldName,
+        HtmlStringableInterface|string|null $text = null,
+        array $options = [],
+    ): string {
         unset($options['floating']);
 
         return parent::label($fieldName, $text, $options);
@@ -503,8 +507,8 @@ class FormHelper extends CoreFormHelper
             $options = $this->tooltipOptions($fieldName, $options);
 
             if (
-                isset($options['append']) ||
-                isset($options['prepend'])
+                isset($options['append'])
+                || isset($options['prepend'])
             ) {
                 $options['injectErrorClass'] = $this->getConfig('templates.errorClass');
             }
@@ -579,18 +583,18 @@ class FormHelper extends CoreFormHelper
     protected function containerOptions(?string $fieldName, array $options): array
     {
         if (
-            $this->align !== static::ALIGN_INLINE &&
-            isset($options['type']) &&
-            isset($options['spacing']) &&
-            $options['spacing'] !== false
+            $this->align !== static::ALIGN_INLINE
+            && isset($options['type'])
+            && isset($options['spacing'])
+            && $options['spacing'] !== false
         ) {
             $options['container'] = $this->injectClasses($options['spacing'], (array)($options['container'] ?? []));
         }
 
         if (
-            $this->align !== static::ALIGN_HORIZONTAL &&
-            isset($options['label']['floating']) &&
-            $options['label']['floating']
+            $this->align !== static::ALIGN_HORIZONTAL
+            && isset($options['label']['floating'])
+            && $options['label']['floating']
         ) {
             $options['container'] = $this->injectClasses('form-floating', (array)($options['container'] ?? []));
         }
@@ -627,8 +631,8 @@ class FormHelper extends CoreFormHelper
         }
 
         if (
-            $options['inline'] ||
-            $this->align === static::ALIGN_INLINE
+            $options['inline']
+            || $this->align === static::ALIGN_INLINE
         ) {
             $checkboxContainer = $this->templater()->get('checkboxInlineContainer');
             $checkboxContainerError = $this->templater()->get('checkboxInlineContainerError');
@@ -686,8 +690,8 @@ class FormHelper extends CoreFormHelper
         $options['templates']['label'] = $this->templater()->get('radioLabel');
 
         if (
-            $options['inline'] ||
-            $this->align === static::ALIGN_INLINE
+            $options['inline']
+            || $this->align === static::ALIGN_INLINE
         ) {
             $options['templates']['radioWrapper'] = $this->templater()->get('radioInlineWrapper');
         }
@@ -738,8 +742,8 @@ class FormHelper extends CoreFormHelper
             $options = $this->injectClasses('form-check-input', $options);
 
             if (
-                $options['inline'] ||
-                $this->align === static::ALIGN_INLINE
+                $options['inline']
+                || $this->align === static::ALIGN_INLINE
             ) {
                 $wrapper = $this->templater()->get('checkboxInlineWrapper');
                 $options['templates']['checkboxWrapper'] = $wrapper;
@@ -755,9 +759,9 @@ class FormHelper extends CoreFormHelper
         }
 
         if (
-            $this->align === static::ALIGN_INLINE &&
-            $options['label'] !== false &&
-            !$options['label']['floating']
+            $this->align === static::ALIGN_INLINE
+            && $options['label'] !== false
+            && !$options['label']['floating']
         ) {
             $labelClasses[] = 'visually-hidden';
         }
@@ -782,8 +786,8 @@ class FormHelper extends CoreFormHelper
         $options['injectFormControl'] = false;
 
         if (
-            $options['label'] !== false &&
-            $this->align === static::ALIGN_HORIZONTAL
+            $options['label'] !== false
+            && $this->align === static::ALIGN_HORIZONTAL
         ) {
             $options['label'] = $this->injectClasses('pt-0', (array)$options['label']);
         }
@@ -811,8 +815,8 @@ class FormHelper extends CoreFormHelper
             }
 
             if (
-                $this->align !== static::ALIGN_HORIZONTAL &&
-                !$options['label']['floating']
+                $this->align !== static::ALIGN_HORIZONTAL
+                && !$options['label']['floating']
             ) {
                 $labelClasses[] = 'form-label';
             }
@@ -827,8 +831,8 @@ class FormHelper extends CoreFormHelper
             }
 
             if (
-                $this->align === static::ALIGN_INLINE &&
-                !$options['label']['floating']
+                $this->align === static::ALIGN_INLINE
+                && !$options['label']['floating']
             ) {
                 $labelClasses[] = 'visually-hidden';
             }
@@ -854,8 +858,8 @@ class FormHelper extends CoreFormHelper
         $feedbackStyle = $options['feedbackStyle'] ?: $this->getConfig('feedbackStyle');
 
         if (
-            $this->align === static::ALIGN_INLINE &&
-            $feedbackStyle === null
+            $this->align === static::ALIGN_INLINE
+            && $feedbackStyle === null
         ) {
             $feedbackStyle = static::FEEDBACK_STYLE_TOOLTIP;
         }
@@ -865,8 +869,8 @@ class FormHelper extends CoreFormHelper
         }
 
         if (
-            $formGroupPosition === null &&
-            $feedbackStyle === static::FEEDBACK_STYLE_TOOLTIP
+            $formGroupPosition === null
+            && $feedbackStyle === static::FEEDBACK_STYLE_TOOLTIP
         ) {
             $formGroupPosition = static::POSITION_RELATIVE;
         }
@@ -888,11 +892,13 @@ class FormHelper extends CoreFormHelper
     protected function ariaOptions(string $fieldName, array $options): array
     {
         if (
-            $options['type'] === 'hidden' ||
-            ($options['type'] === 'select' && isset($options['multiple']) && $options['multiple'] === 'checkbox') ||
-            (
-                isset($options['aria-describedby']) &&
-                isset($options['aria-invalid'])
+            $options['type'] === 'hidden'
+            || ($options['type'] === 'select'
+            && isset($options['multiple'])
+            && $options['multiple'] === 'checkbox')
+            || (
+                isset($options['aria-describedby'])
+                && isset($options['aria-invalid'])
             )
         ) {
             return $options;
@@ -910,8 +916,8 @@ class FormHelper extends CoreFormHelper
 
         if ($options['help']) {
             if (
-                is_array($options['help']) &&
-                isset($options['help']['id'])
+                is_array($options['help'])
+                && isset($options['help']['id'])
             ) {
                 $descriptorId = $options['help']['id'];
             } else {
@@ -938,10 +944,10 @@ class FormHelper extends CoreFormHelper
     protected function placeholderOptions(string $fieldName, array $options): array
     {
         if (
-            !isset($options['placeholder']) &&
-            isset($options['label']['floating']) &&
-            $options['label']['floating'] &&
-            in_array($options['type'], ['text', 'textarea'], true)
+            !isset($options['placeholder'])
+            && isset($options['label']['floating'])
+            && $options['label']['floating']
+            && in_array($options['type'], ['text', 'textarea'], true)
         ) {
             if (isset($options['label']['text'])) {
                 $options['placeholder'] = $options['label']['text'];
@@ -1010,9 +1016,9 @@ class FormHelper extends CoreFormHelper
     protected function tooltipOptions(string $fieldName, array $options): array
     {
         if (
-            $options['tooltip'] &&
-            $options['label'] !== false &&
-            !($options['label']['floating'] ?? false)
+            $options['tooltip']
+            && $options['label'] !== false
+            && !($options['label']['floating'] ?? false)
         ) {
             $tooltip = $this->templater()->format(
                 'tooltip',
@@ -1413,8 +1419,8 @@ class FormHelper extends CoreFormHelper
         }
 
         if (
-            $spacing !== null &&
-            !is_array($spacing)
+            $spacing !== null
+            && !is_array($spacing)
         ) {
             $spacing = [
                 static::ALIGN_DEFAULT => $spacing,

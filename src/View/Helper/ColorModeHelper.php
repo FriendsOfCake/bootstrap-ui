@@ -5,6 +5,7 @@ namespace BootstrapUI\View\Helper;
 
 use BootstrapUI\View\Helper\Enum\ColorMode;
 use Cake\View\Helper;
+
 use function Cake\Core\h;
 
 /**

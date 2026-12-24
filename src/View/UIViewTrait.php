@@ -22,8 +22,9 @@ trait UIViewTrait
     public function initializeUI(array $options = []): void
     {
         if (
-            (!isset($options['layout']) || $options['layout'] === true) &&
-            $this->layout === 'default'
+            (!isset($options['layout'])
+            || $options['layout'] === true)
+            && $this->layout === 'default'
         ) {
             $this->layout = 'BootstrapUI.default';
         } elseif (isset($options['layout']) && is_string($options['layout'])) {
